@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>QuickQuote — Contractor Quotation Builder · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> QuickQuote <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your rate card and quotations are stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Construction &amp; contracting · India and the Philippines</p>
+    <h1>Turn measured rooms into a priced quotation you can defend</h1>
+    <p class="lede">Measure the rooms, pick the trades, and the quantities fall out against your own rate card — with the measurement, the consumption figure and the wastage printed beside every line, so you can answer "how did you get that number?" on the spot.</p>
+    <div class="who">
+      <span class="pill">Finishing, renovation and small-build contractors</span>
+      <span class="pill reg">GST (IN) · VAT (PH) line handling</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <div class="jobline">
+    <div class="field">
+      <label for="job-pick">Quotation <span class="hint">your own reference</span></label>
+      <select id="job-pick"></select>
+    </div>
+    <div class="field">
+      <label for="job-new">Start a new one</label>
+      <div class="inp"><input type="text" id="job-new" placeholder="Q-2026-014" maxlength="60"></div>
+    </div>
+    <button class="btn ghost" type="button" id="job-add">Add</button>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="quote" aria-pressed="true">The quotation</button>
+    <button type="button" data-tab="rooms" aria-pressed="false">Rooms &amp; dimensions</button>
+    <button type="button" data-tab="packages" aria-pressed="false">Work packages</button>
+    <button type="button" data-tab="rates" aria-pressed="false">Rate card</button>
+    <button type="button" data-tab="norms" aria-pressed="false">Your norms</button>
+    <button type="button" data-tab="terms" aria-pressed="false">Terms, advance &amp; tax</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Your details &amp; data</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── the quotation ───────── -->
+  <section class="card panel" id="panel-quote">
+    <h2>The quotation</h2>
+    <div id="quote-status"></div>
+    <div id="quote-problems"></div>
+    <div class="tablewrap">
+      <table class="breakdown lines" id="quote-table">
+        <thead>
+          <tr>
+            <th>#</th><th>Item</th><th class="num">Quantity</th><th>Unit</th>
+            <th class="num">Rate</th><th class="num">Amount</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="quote-empty" hidden>Nothing on this quotation yet. Measure a room, then pick the trades it needs.</p>
+    <div id="quote-totals"></div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="btn-print">Print / save as PDF</button>
+      <button class="btn ghost" type="button" id="btn-csv">Download the lines as CSV</button>
+      <button class="btn ghost" type="button" id="btn-issue">Mark as issued</button>
+    </div>
+    <p class="note" id="rounding-note"></p>
+  </section>
+
+  <!-- ───────── rooms ───────── -->
+  <section class="card panel" id="panel-rooms" hidden>
+    <h2>Rooms &amp; dimensions</h2>
+    <div class="field">
+      <label for="system">Measured in <span class="hint">the unit every dimension on this quotation is entered in</span></label>
+      <select id="system">
+        <option value="metric">Metres and square metres</option>
+        <option value="imperial">Feet and square feet</option>
+      </select>
+    </div>
+    <p class="hint">A room that is not a rectangle is entered as several rectangles. For each one after the first, give the length of the edge it shares with what is already there — that is what makes the wall run come out right instead of counting the shared wall twice.</p>
+    <div id="rooms-list"></div>
+    <div class="btnrow">
+      <button class="btn ghost" type="button" id="room-add">Add a room</button>
+    </div>
+    <div id="measures"></div>
+  </section>
+
+  <!-- ───────── packages ───────── -->
+  <section class="card panel" id="panel-packages" hidden>
+    <h2>Work packages</h2>
+    <p class="hint">Each package is quantified against one measurement and produces the materials and labour that come out of it. How much of each is your norms file's answer; what it costs is your rate card's.</p>
+    <div id="packages-list"></div>
+  </section>
+
+  <!-- ───────── rate card ───────── -->
+  <section class="card panel" id="panel-rates" hidden>
+    <h2>Your rate card</h2>
+    <p class="hint">These are your prices, and the tool ships none of them. A blank rate is not a free item: a line with no rate is reported by name and the quotation will not total. If the client is supplying a material, set its rate to nought and tick <em>priced</em> — that is a rate, and a blank is not.</p>
+    <div class="tablewrap">
+      <table class="breakdown cardtable" id="rates-table">
+        <thead>
+          <tr><th>Item</th><th>Kind</th><th>Unit</th><th class="num">Rate per unit</th><th>Priced</th><th>Your note</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ───────── norms ───────── -->
+  <section class="card panel" id="panel-norms" hidden>
+    <h2>Your norms — the figures that turn a measurement into a quantity</h2>
+    <div class="note">
+      <p><strong>This tool ships none of these figures, on purpose.</strong> Coverage, consumption and wastage belong to a product and to a crew: the litres-per-square-metre for a paint is on that tin's own data sheet and differs between two tins on the same shelf, and the wastage on a tile run depends on the tile, the room and who is cutting. A figure invented here would look authoritative, be wrong, and quietly under-quote your job — and you, not this tool, would eat the difference.</p>
+      <p>So the tool ships the questions and you give the answers. Until a figure is confirmed as yours, every line built on it is flagged and the quotation stays stamped <strong>DRAFT</strong>.</p>
+    </div>
+    <div id="norms-list"></div>
+  </section>
+
+  <!-- ───────── terms ───────── -->
+  <section class="card panel" id="panel-terms" hidden>
+    <h2>Terms, advance and tax</h2>
+
+    <h3 class="sub">Tax on this quotation</h3>
+    <div class="note" id="tax-instrument"></div>
+    <div class="field">
+      <label for="tax-profile">Treatment</label>
+      <select id="tax-profile"></select>
+    </div>
+    <div class="row4" id="tax-rates"></div>
+    <div class="field">
+      <label for="tax-source">What you checked the rate against <span class="hint">the notification, circular or your accountant's advice, with its date</span></label>
+      <div class="inp"><input type="text" id="tax-source" maxlength="300" placeholder="e.g. confirmed with our accountant on 3 February 2026"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="tax-confirmed"> These rates are the current ones for this work, this client and this month.</label>
+    <label class="check"><input type="checkbox" id="tax-reverse"> The client accounts for the tax (note this on the quotation).</label>
+
+    <h3 class="sub">Advance and validity</h3>
+    <div class="row3">
+      <div class="field">
+        <label for="advance">Advance <span class="hint">share of the total</span></label>
+        <div class="inp has-suf"><input type="text" id="advance" inputmode="decimal" placeholder="30"><span class="suf">%</span></div>
+      </div>
+      <div class="field">
+        <label for="valid-days">Quotation holds for</label>
+        <div class="inp has-suf"><input type="number" id="valid-days" min="0" max="3650" step="1"><span class="suf">days</span></div>
+      </div>
+      <div class="field">
+        <label for="quoted-on">Dated <span class="hint">the date you are putting on it</span></label>
+        <div class="inp"><input type="text" id="quoted-on" maxlength="60" placeholder="2026-02-03"></div>
+      </div>
+    </div>
+
+    <h3 class="sub">Timeline</h3>
+    <div id="timeline-list"></div>
+    <div class="btnrow"><button class="btn ghost" type="button" id="timeline-add">Add a step</button></div>
+
+    <h3 class="sub">Terms</h3>
+    <p class="hint">These are plain-language starting points in this tool's own words. They are not a model contract and nobody has reviewed them as one. Edit them to say what you actually mean.</p>
+    <div id="terms-list"></div>
+    <div class="btnrow"><button class="btn ghost" type="button" id="terms-add">Add a term</button></div>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Your details &amp; data</h2>
+    <div class="row2">
+      <div class="field">
+        <label for="c-name">Your business name</label>
+        <div class="inp"><input type="text" id="c-name" maxlength="300"></div>
+      </div>
+      <div class="field">
+        <label for="c-contact">Phone / email</label>
+        <div class="inp"><input type="text" id="c-contact" maxlength="300"></div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="c-reg">Registration number <span class="hint">GSTIN or TIN, printed as you type it</span></label>
+        <div class="inp"><input type="text" id="c-reg" maxlength="300"></div>
+      </div>
+      <div class="field">
+        <label for="currency">Currency</label>
+        <select id="currency">
+          <option value="INR">INR — rupees and paise</option>
+          <option value="PHP">PHP — pesos and centavos</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="c-address">Address</label>
+      <textarea id="c-address" rows="3" maxlength="2000"></textarea>
+    </div>
+    <div class="field">
+      <label for="c-footer">Footer line on the quotation</label>
+      <textarea id="c-footer" rows="2" maxlength="2000"></textarea>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="settings-save">Save</button>
+    </div>
+
+    <h3 class="sub">The client's details</h3>
+    <div class="row2">
+      <div class="field">
+        <label for="cl-name">Client name</label>
+        <div class="inp"><input type="text" id="cl-name" maxlength="300"></div>
+      </div>
+      <div class="field">
+        <label for="cl-contact">Client phone / email</label>
+        <div class="inp"><input type="text" id="cl-contact" maxlength="300"></div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="cl-site">Site</label>
+        <div class="inp"><input type="text" id="cl-site" maxlength="300"></div>
+      </div>
+      <div class="field">
+        <label for="cl-reg">Client registration number <span class="hint">where the quotation needs one</span></label>
+        <div class="inp"><input type="text" id="cl-reg" maxlength="300"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="cl-scope">Scope note <span class="hint">what this quotation covers, in your words</span></label>
+      <textarea id="cl-scope" rows="3" maxlength="2000"></textarea>
+    </div>
+
+    <h3 class="sub">Demonstration figures</h3>
+    <p class="hint">Made-up figures so you can see the engine working before you have typed a single norm. Every one is stamped on the line that used it, and a quotation built on them will not issue. Clear them before you quote anybody.</p>
+    <div class="btnrow">
+      <button class="btn ghost" type="button" id="demo-load">Load the demonstration figures</button>
+      <button class="btn ghost" type="button" id="demo-clear">Clear every figure and price</button>
+      <button class="btn ghost danger" type="button" id="job-delete">Delete this quotation</button>
+    </div>
+
+    <h3 class="sub">Where your data lives</h3>
+    <p class="hint" id="data-note"></p>
+  </section>
+
+</main>
+
+<!-- ───────── the printed quotation: hidden on screen, laid out for A4 ───────── -->
+<div class="printout" id="printout" aria-hidden="true"></div>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

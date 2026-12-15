@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>QuickQuote — Contractor Quotation Builder · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for small contractors in India and the Philippines: measure the rooms, pick the trades, and the material and labour quantities fall out against your own rate card — with the measurement, the consumption figure and the wastage printed beside every line of the quotation.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> QuickQuote <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Construction &amp; contracting · India and the Philippines</p>
+    <h1>Turn measured rooms into a priced quotation you can defend</h1>
+    <p class="lede">Measure each room once. Pick the trades. The material and labour quantities fall out against your own rate card — and the measurement, the consumption figure and the wastage are printed beside every line, so the answer to "how did you get that number?" is already on the page the client is holding.</p>
+    <div class="who">
+      <span class="pill">Finishing, renovation and small-build contractors</span>
+      <span class="pill reg">CGST Act 2017 s. 2(119), Sch. II 6(a) · NIRC 1997 s. 108</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>A small contractor loses jobs by quoting slowly, and loses money by quoting inconsistently. The slow part is the arithmetic: a flat with seven rooms, five trades and twenty materials is two evenings of a calculator and a notebook. The expensive part is that the notebook is never the same twice.</p>
+
+    <p><strong>The quantity expansion engine is the tool.</strong> You measure each room once — length, width, height, and the doors and windows in it — and tick the trades. For every room and every trade the engine works out:</p>
+    <ul>
+      <li>the <strong>base measurement</strong> it is quantified against — floor area, ceiling area, wall area gross or net of openings, the wall run, the opening area, or a count;</li>
+      <li>the <strong>quantity of each material and each labour item</strong> that comes out of it, using the consumption and coverage figures from <em>your</em> norms file;</li>
+      <li>the <strong>wastage</strong>, added to the material it belongs to and to nothing else — the tile is cut to waste, the labour that lays it is not;</li>
+      <li>the <strong>price</strong>, from <em>your</em> rate card, rounded once, at the line.</li>
+    </ul>
+
+    <p><strong>A room that is not a rectangle</strong> is entered as several rectangles, each with the length of the edge it shares with what is already there. Two rooms joined along a full shared edge enclose the sum of their floors behind <em>less</em> than the sum of their walls, and the tool knows the difference: a 4 × 3 with a 2 × 2 bay on a full 2-long edge is 16 sqm of floor behind <strong>18 m</strong> of wall run, not the 22 m the two perimeters add to.</p>
+
+    <h2>A worked example</h2>
+    <p>A hall, 4 × 3 m, 3 m high, with one door 0.9 × 2.1 and two windows 1.2 × 1.5, tiled. The figures below are the tool's <strong>demonstration figures</strong> — they are made up, they are stamped as made up on every line that uses them, and a quotation built on them will not issue. Your own figures replace them.</p>
+
+<pre>Hall — measured once
+  part 1: 4 × 3 m = 12.000 sqm, wall run 14.000 m
+  wall area gross: 14.000 m × 3.000 m = 42.000 sqm
+  door:   1 × (0.900 × 2.100 m) =  1.890 sqm, deducted
+  window: 2 × (1.200 × 1.500 m) =  3.600 sqm, deducted
+  wall area net: 42.000 − 5.490 = 36.510 sqm
+
+Floor tiling — quantified against the floor area
+  #  Item            Derivation                                           Qty      Unit   Rate      Amount
+  1  Floor tile      floor area 12 sqm · + 8% wastage (0.96 sqm)          12.960   sqm    650.00    8,424.00
+  2  Tile adhesive   floor area 12 sqm · × 4 kg per sqm                   48.000   kg      22.00    1,056.00
+  3  Tile grout      floor area 12 sqm · × 0.5 kg per sqm                  6.000   kg      45.00      270.00
+  4  Tiling labour   floor area 12 sqm                                    12.000   sqm    180.00    2,160.00
+
+  Subtotal                                                                                        11,910.00
+  Tax on materials at 18%   1,516.32 + 190.08 + 48.60                                              1,755.00
+  Tax on labour    at 18%                                                                            388.80
+  Total                                                                                           14,053.80
+  Advance on acceptance (30%)                                                                      4,216.14
+  Balance                                                                                          9,837.66</pre>
+
+    <p>Every one of those derivations is printed on the quotation the client gets. The wastage is on the tile and on nothing else: not on the adhesive, which has its own consumption figure, and not on the labour, which is not cut to waste.</p>
+
+    <h3>The same room measured in feet</h3>
+    <p>A contractor who works in feet enters 10 × 10 ft and gets <strong>100.000 sqft</strong> of floor. The norms are written per square metre, so the engine converts the base exactly — a square foot is exactly 0.09290304 sqm — and says so on the line: <code>100 sqft = 9.290 sqm (the norm is per sqm) · × 4 kg per sqm = 37.160 kg</code>. The unit is in the data model and on the screen at every step. Converting between two units that measure different things — square metres to kilogrammes — is an error that is reported by name, never a quiet zero.</p>
+
+    <h2>What it will not do</h2>
+    <p><strong>It will not price a figure it has not been given.</strong> A missing consumption norm, a missing wastage allowance, a missing rate or a missing dimension stops that line, names what is missing, and asks the question. The line is listed on screen and on the printed sheet as <strong>not priced</strong>, and it is never quietly valued at nothing:</p>
+<pre>  2  Tile adhesive   NOT PRICED — no rate for Tile adhesive (tile-adhesive)
+                     Set the rate for Tile adhesive on your rate card. If the client is supplying it,
+                     set the rate to nought — that is a rate, and a blank is not.</pre>
+    <p>If <em>no</em> line could be priced, there is <strong>no total at all</strong>. A tidy <code>0.00</code> where a total should be is the most dangerous thing a quotation tool can print.</p>
+
+    <h2>Why the norms file ships empty</h2>
+    <p>Coverage, consumption and wastage are properties of a product and of a crew. The litres-per-square-metre for a paint is on that tin's own data sheet and differs between two tins on the same shelf. The wastage on a tile run depends on the tile size, the room shape and who is cutting. <strong>A figure invented here would look authoritative, be wrong, and quietly under-quote your job — and you, not this tool, would eat the difference.</strong></p>
+    <p>So the tool ships the <em>shape</em> of the norms file — every figure the work packages need, by name, with its units and the question it answers — and no values:</p>
+<pre>paint.coverage          coverage   litre per sqm   NOT SET
+  How many square metres does one litre cover, per coat, on your surface?
+  It is printed on the tin and differs between products.
+
+tile.wastage            wastage    a fraction      NOT SET
+  What fraction of tile do you cut to waste on a room of this kind? Enter 0.08
+  for eight per cent. It depends on the tile size, the room shape and who is cutting.</pre>
+    <p>In India, the method of measurement in <strong>IS 1200</strong> and a current state or <strong>CPWD</strong> schedule of rates are where quantity surveyors start; in the Philippines, the <strong>DPWH</strong> schedules and the supplier's own data. This tool quotes nothing from any of them and names them only as where to look.</p>
+    <p>Until every figure a quotation uses has been <strong>confirmed as yours</strong>, with a note of where it came from, the quotation is stamped <strong>DRAFT</strong> on the printed page and the tool refuses to mark it issued. That is structural, not a warning somebody can read past.</p>
+
+    <h2>Tax: the rate is yours, the Act is named</h2>
+    <p>This tool ships <strong>no tax rate</strong>, and that is deliberate. The rate on a works contract is set by notification and has been changed more than once; a figure guessed here would go out on somebody's letterhead. What the tool can name with confidence, it names:</p>
+    <ul>
+      <li><strong>India.</strong> The <strong>Central Goods and Services Tax Act, 2017</strong>, with the State or Union Territory GST Act — or the <strong>Integrated Goods and Services Tax Act, 2017</strong> on an inter-State supply. A <em>works contract</em> is defined in <strong>section 2(119)</strong> of the CGST Act and is treated as a supply of <strong>services</strong> by <strong>paragraph 6(a) of Schedule II</strong> to that Act. The rate itself comes from the rate notifications, which this tool does not reproduce.</li>
+      <li><strong>Philippines.</strong> The <strong>National Internal Revenue Code of 1997, as amended</strong> — value-added tax on the sale of services under <strong>section 108</strong>. Whether you charge it at all depends on your registration: a non-VAT taxpayer charges no VAT and may instead be liable to the percentage tax under <strong>section 116</strong>. The tool reproduces no rate and no threshold.</li>
+    </ul>
+    <p>You enter the rate, say what you checked it against, and confirm it. Until you do, the quotation stays a draft. There is no HSN or SAC code anywhere in this tool, and no notification number.</p>
+
+    <h2>The arithmetic, on one stated basis</h2>
+    <p>The classic defect in a quotation is tax worked out on a rounded subtotal while the lines, each rounded on their own, add up to something else — so the page shows a subtotal, a tax figure and a total that do not reconcile, and the client spots it. This tool picks one basis and holds to it:</p>
+    <ul>
+      <li>money is an integer count of <strong>minor units</strong> — paise or centavos — and never a binary float; quantities are integer <strong>thousandths</strong>, factors integer <strong>millionths</strong>, tax and advance rates integer <strong>basis points</strong>;</li>
+      <li>a line amount is the rate times the quantity, <strong>rounded half-up to the minor unit, once</strong>;</li>
+      <li>the subtotal is the <strong>sum of those rounded lines</strong>, so the lines always add up to it exactly;</li>
+      <li>tax is worked out <strong>per line on that rounded line amount</strong>, and the tax total is the sum of the line taxes, so the bands, the lines and the total all reconcile;</li>
+      <li>the advance is a share of the total, rounded half-up, and the <strong>balance is the total less the advance</strong> — so the two always add back to the total, whatever the rounding did.</li>
+    </ul>
+    <p>Every expansion re-derives all of that and reports anything that does not agree as a <strong>fault in the tool</strong>, on the screen, instead of printing it. It is not a comment: it is a check that runs on every quotation and a test that proves it can fail.</p>
+
+    <h2>The quotation itself</h2>
+    <p>A print-ready A4 page that your browser turns into a PDF: your details, the client's, the line items with their derivations, the totals and the tax bands, the advance and the balance, the timeline and the terms. <strong>There is no PDF library in this tool</strong> and there is not going to be one — the browser already has one, and it prints what you see.</p>
+    <p>The layout was checked in a real browser at A4 with 14 mm margins, on a seven-room quotation that runs to ten pages: the table fits the content width, no cell overflows its column, no line item is taller than a page, the table heading repeats on every page, and the totals, advance, timeline and terms are one block that is never split from the total it belongs to.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+<pre># build it once, then run the binary anywhere
+go build -o quickquote-contractor-quotation-builder .
+./quickquote-contractor-quotation-builder
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./quickquote-contractor-quotation-builder -addr 127.0.0.1:20046 -data ~/quotations.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:20046/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+    <p>Start by putting your own details and currency under <strong>Your details &amp; data</strong>, filling in <strong>Your norms</strong> from your product data sheets, and filling in <strong>Your rate card</strong> from your own prices. Then start a quotation, measure the rooms and tick the trades. To produce the PDF, press <strong>Print / save as PDF</strong> and choose "Save as PDF" in the browser's print dialogue, with the paper set to <strong>A4</strong>.</p>
+    <p>There is a <strong>"load the demonstration figures"</strong> button so you can watch the engine work before you have typed anything. Every one of those figures is made up, is stamped as made up on every line that used it, and a quotation built on them will not issue.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, printed when the tool starts and shown in the interface. It holds your business details, your rate card, your norms and every quotation you have made. It is written with owner-only permissions and written atomically — to a temporary file in the same directory, then renamed into place — so an interrupted write cannot corrupt what you already had.</p>
+    <p><strong>Anyone who can read that file can read your rate card</strong>, which is the most commercially sensitive thing a contractor owns. Keep it where you would keep your prices, and back it up by copying it.</p>
+    <p>Nothing leaves your machine. The interface is embedded in the binary, the tool binds to loopback, and it makes <strong>no outbound network call of any kind</strong> — no account, no telemetry, no analytics, no update check, no third-party script or font, and no price feed.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat">
+        <h3>Nine work packages</h3>
+        <p>Floor tiling, wall plastering, wall and ceiling painting by the coat, waterproofing, false ceiling, skirting, electrical points and opening fittings — each quantified against the measurement it actually belongs to.</p>
+      </div>
+      <div class="feat">
+        <h3>Openings deducted, on your call</h3>
+        <p>Every door and window carries a deduct / do not deduct flag. The tool holds no threshold and applies none: whether a small opening comes out of the plastering area is your call and your contract's.</p>
+      </div>
+      <div class="feat">
+        <h3>Non-rectangular rooms</h3>
+        <p>An L, a T or a U is entered as rectangles joined along shared edges. The floor areas add; the wall run does not count the shared wall twice.</p>
+      </div>
+      <div class="feat">
+        <h3>Feet or metres, converted exactly</h3>
+        <p>A job measured in feet prices against a rate card written per square metre, with the conversion shown on the line and done in exact rationals rather than decimals.</p>
+      </div>
+      <div class="feat">
+        <h3>Your norms, not ours</h3>
+        <p>Eleven figures, shipped empty with the question each one answers. Unconfirmed figures flag the line and keep the quotation in draft.</p>
+      </div>
+      <div class="feat">
+        <h3>Your rate card</h3>
+        <p>Twenty items with their units. A blank rate blocks the line by name; a rate of nought that you have set is a real rate — the client is supplying it.</p>
+      </div>
+      <div class="feat">
+        <h3>Nothing priced at nothing</h3>
+        <p>A missing figure, rate or dimension stops the line, names what is missing and asks the question. With nothing priceable there is no total at all.</p>
+      </div>
+      <div class="feat">
+        <h3>Reconciled totals</h3>
+        <p>Lines, tax bands and the total always add up, because tax is charged on the lines and the subtotal is their sum. The check runs on every quotation.</p>
+      </div>
+      <div class="feat">
+        <h3>A4 quotation and a CSV</h3>
+        <p>Print to PDF from the browser, or download every line with its derivation as a spreadsheet — including the lines that could not be priced, marked as such.</p>
+      </div>
+    </div>
+
+    <h2>Scope and accuracy — what it does not do</h2>
+    <details class="assumptions">
+      <summary>The limits, in full</summary>
+      <p><strong>It is not an estimator and it is not a bill of quantities.</strong> It expands the work packages it ships against the dimensions you give it. Structural work, earthwork, services design and anything measured by a method this tool does not implement are not in it.</p>
+      <p><strong>It asserts no coverage, consumption or wastage figure.</strong> Every one of them is yours, and a figure you have not confirmed keeps the quotation in draft.</p>
+      <p><strong>It asserts no tax rate, no HSN or SAC code and no notification number.</strong> It names the Acts and stops there. Whether GST or VAT applies to your contract at all, at what rate, and whether the client accounts for it, is for you and your accountant.</p>
+      <p><strong>It is not legal or tax advice, and the shipped terms are not a contract.</strong> The default terms are plain-language starting points in this tool's own words; nobody has drafted or reviewed them as a contract. Edit them to say what you mean.</p>
+      <p><strong>It sends nothing to anybody.</strong> No email, no WhatsApp, no portal. You print the PDF and send it yourself.</p>
+      <p><strong>It holds no photographs, drawings or documents</strong>, and it does not read a plan file.</p>
+      <p><strong>Curved and splay-walled rooms are outside it.</strong> Rectangles joined along straight full edges cover the L, T and U footprints a finishing contractor meets; anything else is measured outside the tool and entered as a single part with the measured area and wall run.</p>
+      <p><strong>Keeping a line item whole across a page break</strong> rests on your browser honouring <code>break-inside: avoid</code>. Current Chrome, Edge, Safari and Firefox do.</p>
+      <p><strong>It knows only what you typed.</strong> A room you did not measure cannot appear, and a dimension typed wrongly stays wrong.</p>
+    </details>
+
+    <div class="note">
+      <p><strong>Every figure in this tool is yours.</strong> The norms file and the rate card ship empty, with the questions and the units but no numbers, because a coverage figure or a wastage allowance invented by a tool would look authoritative, be wrong, and under-quote your job.</p>
+      <p>This is a quoting aid. It is not an estimate certified by anybody, it is not legal or tax advice, and it is connected to no government system. Confirm your consumption figures with the product's own data sheet, your measurement conventions with the standard your contract uses, and your tax treatment with your accountant, before a quotation goes out.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

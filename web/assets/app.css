@@ -1,0 +1,190 @@
+/* QuickQuote — the few components the shared kit does not carry: the derivation
+   under every line, the draft stamp, the editable rate card and norms tables,
+   and the A4 quotation the browser prints. Everything is built from the kit's
+   own tokens, so light and dark both work without a second set of colours. */
+
+.tabs { margin: 18px 0; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 26px 0 8px; font-size: .98rem; }
+.panel p.hint { font-size: .85rem; color: var(--ink-3); max-width: 76ch; margin: 0 0 12px; }
+
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+
+.empty { font-size: .9rem; color: var(--ink-3); }
+
+/* The data file's whole path in the top bar is useful on a desktop and blows
+   the bar off the side of a phone. It is shown in full under Your details. */
+.topbar #data-file { max-width: 32ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 760px) { .topbar #data-file { display: none; } }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+.btn.danger:hover { color: var(--bad); border-color: var(--bad); }
+
+textarea { width: 100%; font: inherit; font-size: .95rem; padding: 11px 13px; border-radius: 9px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); resize: vertical; }
+textarea:focus { outline: 2px solid var(--tool); outline-offset: 1px; border-color: var(--tool); }
+
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.row4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 760px) { .row2, .row3, .row4 { grid-template-columns: 1fr; } }
+
+.check { display: block; font-size: .88rem; color: var(--ink-2); margin: 0 0 10px; }
+.check input { margin-right: 8px; }
+
+/* the quotation picker above the tabs */
+.jobline { display: grid; grid-template-columns: 1fr 1fr auto; gap: 14px; align-items: end; margin: 22px 0 0; }
+.jobline .field { margin: 0; }
+@media (max-width: 760px) { .jobline { grid-template-columns: 1fr; } }
+
+/* status strip */
+.status { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 0 0 14px; }
+.stamp { font-family: var(--mono); font-size: .76rem; font-weight: 700; letter-spacing: .08em;
+  padding: 5px 10px; border-radius: 6px; text-transform: uppercase; }
+.stamp.draft { color: var(--warn); border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--line));
+  background: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+.stamp.issued { color: var(--ok); border: 1px solid color-mix(in srgb, var(--ok) 45%, var(--line));
+  background: color-mix(in srgb, var(--ok) 10%, var(--surface)); }
+.stamp.bad { color: var(--bad); border: 1px solid color-mix(in srgb, var(--bad) 45%, var(--line));
+  background: color-mix(in srgb, var(--bad) 10%, var(--surface)); }
+
+.whylist { margin: 0 0 16px; padding-left: 20px; font-size: .86rem; color: var(--ink-2); }
+.whylist li { margin: 3px 0; }
+
+.problem { border: 1px solid var(--line); border-left: 3px solid var(--warn); border-radius: 8px;
+  background: var(--surface-2); padding: 10px 14px; margin: 0 0 10px; font-size: .86rem; }
+.problem.blocking { border-left-color: var(--bad); }
+.problem .pw { font-weight: 700; color: var(--ink); display: block; }
+.problem .pm { color: var(--ink-2); }
+.problem .pf { color: var(--ink-3); display: block; margin-top: 3px; }
+
+/* line table */
+.tablewrap { overflow-x: auto; }
+table.lines { min-width: 760px; }
+table.lines td.desc { max-width: 420px; }
+table.lines td.desc .ttl { font-weight: 600; }
+table.lines td.desc .src { display: block; font-size: .76rem; color: var(--ink-3); margin-top: 2px; }
+table.lines td.desc .flag { display: block; font-size: .76rem; color: var(--warn); margin-top: 2px; }
+table.lines tr.blocked td { background: color-mix(in srgb, var(--bad) 7%, transparent); }
+table.lines tr.blocked td.desc .src { color: var(--bad); }
+table.lines tr.grp td { font-weight: 700; background: var(--surface-2); font-size: .85rem; }
+
+table.cardtable { min-width: 820px; }
+table.cardtable input[type=text] { font-size: .85rem; padding: 7px 9px; }
+table.cardtable td.num input { text-align: right; font-family: var(--mono); }
+table.cardtable button { font: inherit; font-size: .76rem; cursor: pointer; padding: 5px 10px; border-radius: 7px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
+table.cardtable button:hover { color: var(--ink); border-color: var(--ink-3); }
+
+/* norms */
+.norm { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin: 0 0 12px; background: var(--surface); }
+.norm.unset { border-left: 3px solid var(--bad); }
+.norm.unverified { border-left: 3px solid var(--warn); }
+.norm.ok { border-left: 3px solid var(--ok); }
+.norm h4 { margin: 0 0 4px; font-size: .95rem; }
+.norm .q { font-size: .85rem; color: var(--ink-2); margin: 0 0 10px; }
+.norm .meta { font-family: var(--mono); font-size: .72rem; color: var(--ink-3); }
+.norm .grid { display: grid; grid-template-columns: 160px 1fr; gap: 12px; align-items: end; }
+@media (max-width: 760px) { .norm .grid { grid-template-columns: 1fr; } }
+
+/* rooms */
+.room { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin: 0 0 14px; background: var(--surface); }
+.room h4 { margin: 0 0 10px; font-size: .98rem; }
+.room .parts, .room .openings { margin: 8px 0; }
+.room .prow { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr auto; gap: 8px; align-items: end; margin-bottom: 8px; }
+.room .orow { display: grid; grid-template-columns: 1.2fr .7fr 1fr 1fr auto auto; gap: 8px; align-items: end; margin-bottom: 8px; }
+@media (max-width: 760px) { .room .prow, .room .orow { grid-template-columns: 1fr 1fr; } }
+.room .prow input, .room .orow input { font-size: .85rem; padding: 8px 10px; }
+.room .lbl { font-size: .74rem; color: var(--ink-3); display: block; margin-bottom: 3px; }
+.room button.x { font: inherit; font-size: .76rem; cursor: pointer; padding: 7px 10px; border-radius: 7px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-3); }
+.room button.x:hover { color: var(--bad); border-color: var(--bad); }
+.working { font-size: .78rem; color: var(--ink-3); font-family: var(--mono); margin: 8px 0 0; padding-left: 16px; }
+.working li { margin: 2px 0; }
+
+/* packages */
+.pkg { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin: 0 0 12px; background: var(--surface); }
+.pkg.on { border-left: 3px solid var(--tool); }
+.pkg h4 { margin: 0 0 4px; font-size: .98rem; }
+.pkg .d { font-size: .85rem; color: var(--ink-2); margin: 0 0 8px; }
+.pkg .comp { font-family: var(--mono); font-size: .72rem; color: var(--ink-3); }
+.pkg .opts { display: grid; grid-template-columns: 1fr 120px; gap: 12px; align-items: end; margin-top: 10px; }
+@media (max-width: 760px) { .pkg .opts { grid-template-columns: 1fr; } }
+
+/* totals on screen */
+.totals { margin-top: 18px; }
+.totals table { width: 100%; max-width: 520px; margin-left: auto; border-collapse: collapse; font-size: .92rem; }
+.totals td { padding: 7px 4px; border-bottom: 1px solid var(--line); }
+.totals td.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.totals tr.big td { font-weight: 800; font-size: 1.05rem; border-top: 2px solid var(--line-2); border-bottom: none; }
+.totals tr.band td { color: var(--ink-2); font-size: .86rem; }
+
+/* ───────── the printed quotation ───────── */
+
+.printout { display: none; }
+
+@media print {
+  @page { size: A4 portrait; margin: 14mm; }
+
+  html, body { background: #fff; }
+  body > header.topbar, body > main.wrap, body > footer.foot { display: none !important; }
+
+  .printout {
+    display: block; color: #000; background: #fff;
+    font: 9pt/1.4 Helvetica, Arial, sans-serif;
+  }
+  .printout * { color: #000; }
+
+  .phead { display: flex; justify-content: space-between; gap: 8mm; border-bottom: 1pt solid #000; padding-bottom: 3mm; }
+  .phead .me { max-width: 95mm; }
+  .phead .me strong { font-size: 13pt; display: block; }
+  .phead .me span { display: block; font-size: 8pt; }
+  .phead .doc { text-align: right; min-width: 55mm; }
+  .phead .doc h1 { margin: 0; font-size: 15pt; letter-spacing: .08em; }
+  .phead .doc span { display: block; font-size: 8pt; }
+
+  .pstamp { margin: 3mm 0 0; padding: 2mm 3mm; border: 1.2pt solid #000; font-size: 9pt; font-weight: bold;
+    letter-spacing: .1em; text-transform: uppercase; }
+  .pstamp .why { display: block; font-weight: normal; letter-spacing: 0; text-transform: none; font-size: 7.5pt; margin-top: 1.5mm; }
+  .pstamp .why div { margin: .6mm 0; }
+
+  .pparties { display: flex; gap: 8mm; margin: 4mm 0 3mm; }
+  .pparties div { flex: 1 1 0; min-width: 0; }
+  .pparties h2 { margin: 0 0 1mm; font-size: 8pt; letter-spacing: .06em; text-transform: uppercase; }
+  .pparties p { margin: 0; font-size: 8.5pt; white-space: pre-line; }
+
+  table.pq { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 2mm; }
+  table.pq thead { display: table-header-group; }
+  table.pq tfoot { display: table-row-group; }
+  table.pq th, table.pq td { border: .5pt solid #000; padding: 1.2mm 1.6mm; text-align: left;
+    vertical-align: top; font-size: 8pt; overflow-wrap: break-word; }
+  table.pq thead th { background: #e8e8e8; print-color-adjust: exact; -webkit-print-color-adjust: exact; font-size: 7.5pt; }
+  /* No line item splits across a page break, and a group heading never ends a page. */
+  table.pq tr { break-inside: avoid; page-break-inside: avoid; }
+  table.pq tr.grp { break-after: avoid; page-break-after: avoid; }
+  table.pq tr.grp td { background: #f2f2f2; font-weight: bold; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  table.pq td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  table.pq td.desc .ttl { font-weight: bold; }
+  table.pq td.desc .src { display: block; font-size: 6.8pt; line-height: 1.3; margin-top: .6mm; }
+  table.pq tr.blocked td { background: #f0f0f0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .pq-col-seq { width: 8mm; } .pq-col-qty { width: 20mm; } .pq-col-unit { width: 14mm; }
+  .pq-col-rate { width: 22mm; } .pq-col-amt { width: 25mm; }
+
+  /* The money, the advance, the timeline and the terms are ONE block that is
+     never split from the total it belongs to. */
+  .ptail { break-inside: avoid; page-break-inside: avoid; margin-top: 4mm; }
+  .ptail table.pt { width: 72mm; margin-left: auto; border-collapse: collapse; }
+  .ptail table.pt td { padding: 1mm 1.6mm; border-bottom: .5pt solid #000; font-size: 8.5pt; }
+  .ptail table.pt td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .ptail table.pt tr.big td { font-weight: bold; font-size: 10pt; border-top: 1pt solid #000; border-bottom: 1pt solid #000; }
+  .ptail h2 { margin: 4mm 0 1mm; font-size: 8pt; letter-spacing: .06em; text-transform: uppercase; }
+  .ptail ol, .ptail ul { margin: 0; padding-left: 5mm; font-size: 8pt; }
+  .ptail li { margin: .8mm 0; }
+  .ptail table.ptime { width: 100%; border-collapse: collapse; }
+  .ptail table.ptime td { border: .5pt solid #000; padding: 1mm 1.6mm; font-size: 8pt; }
+  .ptail table.ptime td.w { width: 38mm; }
+
+  .pfoot { margin-top: 4mm; border-top: .5pt solid #000; padding-top: 2mm; font-size: 7pt; }
+  .pfoot p { margin: .8mm 0; }
+}

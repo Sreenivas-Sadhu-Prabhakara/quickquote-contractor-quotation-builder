@@ -1,0 +1,19 @@
+# the built binary
+/quickquote-contractor-quotation-builder
+/quickquote-contractor-quotation-builder.exe
+
+# the contractor's own data: their rate card and their clients' quotations.
+# Never commit it.
+*-data.json
+*-data.json.tmp-*
+quotation-lines.csv
+
+# scratch space used while building and checking
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
